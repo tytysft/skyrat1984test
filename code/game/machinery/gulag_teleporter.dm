@@ -160,8 +160,6 @@ The console is located at computer/gulag_teleporter.dm
 		prisoner.equip_to_appropriate_slot(new emergency_plasglove_type, qdel_on_fail = TRUE)
 	if(shoes_type)
 		prisoner.equip_to_appropriate_slot(new shoes_type, qdel_on_fail = TRUE)
-	if (headset_type) // Celadon ADDITION
-		prisoner.equip_to_appropriate_slot(new headset_type, qdel_on_fail = TRUE) // Celadon ADDITION
 	if(id)
 		prisoner.equip_to_appropriate_slot(id, qdel_on_fail = TRUE)
 	if(target)

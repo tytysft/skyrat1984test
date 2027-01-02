@@ -99,7 +99,7 @@
 		part.update_icon()
 		update_appearance()
 
-/obj/machinery/particle_accelerator/control_box/proc/increase_strength()
+/obj/machinery/particle_accelerator/control_box/proc/add_strength()
 	if(assembled && (strength < strength_upper_limit))
 		strength++
 		strength_change()
@@ -107,7 +107,7 @@
 		log_game("PA Control Computer increased to [strength] by [key_name(usr)] in [AREACOORD(src)]")
 		investigate_log("increased to <font color='red'>[strength]</font> by [key_name(usr)] at [AREACOORD(src)]", INVESTIGATE_ENGINE)
 
-/obj/machinery/particle_accelerator/control_box/proc/decrease_strength()
+/obj/machinery/particle_accelerator/control_box/proc/remove_strength()
 	if(assembled && (strength > 0))
 		strength--
 		strength_change()
@@ -329,15 +329,15 @@
 		if("scan")
 			part_scan()
 			. = TRUE
-		if("increase_strength")
+		if("add_strength")
 			if(wires.is_cut(WIRE_STRENGTH))
 				return
-			increase_strength()
+			add_strength()
 			. = TRUE
-		if("decrease_strength")
+		if("remove_strength")
 			if(wires.is_cut(WIRE_STRENGTH))
 				return
-			decrease_strength()
+			remove_strength()
 			. = TRUE
 
 	update_icon()
@@ -371,7 +371,7 @@
 		if(WIRE_POWER)
 			control_box.toggle_power()
 		if(WIRE_STRENGTH)
-			control_box.increase_strength()
+			control_box.add_strength()
 		if(WIRE_INTERFACE)
 			control_box.interface_control = !control_box.interface_control
 		if(WIRE_LIMIT)
@@ -385,14 +385,14 @@
 				control_box.toggle_power()
 		if(WIRE_STRENGTH)
 			for(var/i = 1; i < 3; i++)
-				control_box.decrease_strength()
+				control_box.remove_strength()
 		if(WIRE_INTERFACE)
 			if(!mend)
 				control_box.interface_control = FALSE
 		if(WIRE_LIMIT)
 			control_box.strength_upper_limit = (mend ? 2 : 3)
 			if(control_box.strength_upper_limit < control_box.strength)
-				control_box.increase_strength()
+				control_box.add_strength()
 
 /datum/wires/particle_accelerator/control_box/emp_pulse() // to prevent singulo from pulsing wires
 	return

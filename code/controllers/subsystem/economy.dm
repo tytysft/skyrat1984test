@@ -286,19 +286,16 @@ SUBSYSTEM_DEF(economy)
 			premium_record.price = premium_custom_price || extra_price
 
 /datum/controller/subsystem/economy/proc/inflict_moneybags(datum/bank_account/moneybags)
-	return FALSE // Celadon ADDITION
-	// Celadon REMOVAL START
-	// if(!moneybags)
-	// 	return FALSE
-	// var/mob/living/card_holder
-	// for(var/obj/card in moneybags?.bank_cards)
-	// 	if(isidcard(card))
-	// 		card_holder = recursive_loc_check(card, /mob/living)
-	// if(!isliving(card_holder)) //If on a living mob
-	// 	return FALSE
-	// card_holder.adjust_timed_status_effect(wait, /datum/status_effect/spotlight_light)
-	// return TRUE
-	// Celadon REMOVAL END
+	if(!moneybags)
+		return FALSE
+	var/mob/living/card_holder
+	for(var/obj/card in moneybags?.bank_cards)
+		if(isidcard(card))
+			card_holder = recursive_loc_check(card, /mob/living)
+	if(!isliving(card_holder)) //If on a living mob
+		return FALSE
+	card_holder.adjust_timed_status_effect(wait, /datum/status_effect/spotlight_light)
+	return TRUE
 
 #undef ECON_DEPARTMENT_STEP
 #undef ECON_ACCOUNT_STEP

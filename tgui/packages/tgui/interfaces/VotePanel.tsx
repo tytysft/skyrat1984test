@@ -37,7 +37,6 @@ type ActiveVote = {
   question: string | null;
   timeRemaining: number;
   displayStatistics: boolean;
-  choicesHighlight: string[] | null; // Celadon ADDITION
   choices: Option[];
   countMethod: number;
 };
@@ -238,23 +237,6 @@ const VotersList = (props) => {
 const ChoicesPanel = (props) => {
   const { act, data } = useBackend<Data>();
   const { currentVote, user } = data;
-  // Celadon ADDITION START
-  if (currentVote && currentVote.choices && currentVote.choices.length > 0) {
-    const highlightNames = currentVote.choicesHighlight;
-    if (highlightNames && highlightNames.length > 0) {
-      // Sort, so highlighted are displayed first
-      currentVote.choices.sort((a, b) => {
-        const aHighlighted = highlightNames.includes(a.name);
-        const bHighlighted = highlightNames.includes(b.name);
-
-        if (aHighlighted === bHighlighted) {
-          return 0; // keep relative order if both highlighted or both non-highlighted
-        }
-        return aHighlighted ? -1 : 1; // highlighted option comes first
-      });
-    }
-  }
-  // Celadon ADDITION END
 
   return (
     <Stack.Item grow>
@@ -269,14 +251,7 @@ const ChoicesPanel = (props) => {
             {currentVote.choices.map((choice) => (
               <Box key={choice.name}>
                 <LabeledList.Item
-                  // Celadon REMOVAL label={choice.name.replace(/^\w/, (c) => c.toUpperCase())}
-                  // Celadon ADDITION START
-                  label={
-                    <span style={{ fontWeight: currentVote.choicesHighlight?.includes(choice.name) ? 'bold' : 'normal' }}>
-                      {choice.name.replace(/^\w/, (c) => c.toUpperCase())}
-                    </span>
-                  }
-                  // Celadon ADDITION END
+                  label={choice.name.replace(/^\w/, (c) => c.toUpperCase())}
                   textAlign="right"
                   buttons={
                     <Button
@@ -323,14 +298,7 @@ const ChoicesPanel = (props) => {
             {currentVote.choices.map((choice) => (
               <Box key={choice.name}>
                 <LabeledList.Item
-                  // Celadon REMOVAL label={choice.name.replace(/^\w/, (c) => c.toUpperCase())}
-                  // Celadon ADDITION START
-                  label={
-                    <span style={{ fontWeight: currentVote.choicesHighlight?.includes(choice.name) ? 'bold' : 'normal' }}>
-                      {choice.name.replace(/^\w/, (c) => c.toUpperCase())}
-                    </span>
-                  }
-                  // Celadon ADDITION END
+                  label={choice.name.replace(/^\w/, (c) => c.toUpperCase())}
                   textAlign="right"
                   buttons={
                     <Button
